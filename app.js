@@ -470,17 +470,28 @@
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     els.contribMonths.style.gridTemplateColumns = `repeat(${weekCount}, minmax(11px, 1fr))`;
 
+    const weekMonths = [];
+    for (let w = 0; w < weekCount; w++) {
+      const weekSlice = cells.slice(w * 7, w * 7 + 7).find(Boolean);
+      weekMonths.push(weekSlice ? new Date(`${weekSlice.date}T00:00:00Z`).getUTCMonth() : -1);
+    }
+
     let lastMonth = -1;
+    let lastLabelCol = -3;
     for (let w = 0; w < weekCount; w++) {
       const slot = document.createElement("span");
       slot.className = "contrib-month-label";
-      const weekSlice = cells.slice(w * 7, w * 7 + 7).find(Boolean);
-      if (weekSlice) {
-        const dt = new Date(`${weekSlice.date}T00:00:00Z`);
-        const m = dt.getUTCMonth();
-        if (m !== lastMonth) {
+      const m = weekMonths[w];
+      if (m !== -1 && m !== lastMonth) {
+        lastMonth = m;
+        // Skip 1-column partial month stubs (e.g. Nov 30 right before Dec) so labels never collide
+        let spanCols = 1;
+        while (w + spanCols < weekCount && weekMonths[w + spanCols] === m) {
+          spanCols += 1;
+        }
+        if (spanCols >= 2 && w - lastLabelCol >= 2) {
           slot.textContent = monthNames[m];
-          lastMonth = m;
+          lastLabelCol = w;
         }
       }
       els.contribMonths.appendChild(slot);
