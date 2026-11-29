@@ -443,11 +443,7 @@
   /* ---------------- GitHub Contributions Graph (ItsFLoweS) ---------------- */
 
   function pluralContributions(count) {
-    const mod10 = count % 10;
-    const mod100 = count % 100;
-    if (mod10 === 1 && mod100 !== 11) return `${count} контрибуция`;
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${count} контрибуции`;
-    return `${count} контрибуций`;
+    return `${count} ${count === 1 ? "contribution" : "contributions"}`;
   }
 
   function renderContributionsCalendar(data) {
@@ -471,7 +467,7 @@
     items.forEach((item) => cells.push(item));
 
     const weekCount = Math.ceil(cells.length / 7);
-    const monthNames = ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"];
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     els.contribMonths.style.gridTemplateColumns = `repeat(${weekCount}, minmax(11px, 1fr))`;
 
     let lastMonth = -1;
@@ -504,7 +500,7 @@
       div.dataset.level = String(level);
       div.dataset.date = cell.date;
       div.dataset.count = String(count);
-      const label = `${cell.date}: ${count > 0 ? pluralContributions(count) : "нет активности"}`;
+      const label = `${cell.date}: ${count > 0 ? pluralContributions(count) : "no contributions"}`;
       div.title = label;
       frag.appendChild(div);
     });
@@ -516,7 +512,7 @@
       els.contribHoverInfo.textContent = target.title;
     };
     els.contribGrid.onmouseleave = () => {
-      els.contribHoverInfo.textContent = "Активность за последний год";
+      els.contribHoverInfo.textContent = "Last year activity";
     };
   }
 
@@ -719,7 +715,7 @@
 
   function renderTracklist() {
     els.tracklist.innerHTML = "";
-    els.tracklistCount.textContent = `${state.tracks.length} трека`;
+    els.tracklistCount.textContent = `${state.tracks.length} tracks`;
 
     state.tracks.forEach((track, idx) => {
       const card = document.createElement("div");
@@ -775,7 +771,7 @@
 
     if (state.backendAvailable) {
       try {
-        showToast(`Загружаю ${file.name}...`);
+        showToast(`Uploading ${file.name}...`);
         const resp = await fetch(`./api/audio/${encodeURIComponent(track.id)}`, {
           method: "POST",
           headers: {
@@ -789,7 +785,7 @@
           if (data.src) {
             track.src = `${data.src}?v=${Date.now()}`;
             track.isLocal = true;
-            showToast(`Полный трек сохранён в audio/: ${track.title}`);
+            showToast(`Saved full track to audio/: ${track.title}`);
             await selectTrack(trackIdx, true);
             return;
           }
@@ -802,7 +798,7 @@
     const blobUrl = URL.createObjectURL(file);
     track.src = blobUrl;
     track.isLocal = true;
-    showToast(`Загружен полный трек: ${file.name}`);
+    showToast(`Loaded full track: ${file.name}`);
     await selectTrack(trackIdx, true);
   }
 
@@ -863,7 +859,7 @@
       state.isPlaying = false;
       updateNowPlayingUI();
       stopVisualizerLoop();
-      showToast("Нажми Play ещё раз для запуска звука");
+      showToast("Click Play again to start audio");
     }
   }
 
@@ -889,7 +885,7 @@
       state.isLoop = !state.isLoop;
       audio.loop = state.isLoop;
       els.loopBtn.classList.toggle("is-active", state.isLoop);
-      showToast(state.isLoop ? "Повтор трека включён" : "Повтор выключен");
+      showToast(state.isLoop ? "Loop enabled" : "Loop disabled");
     });
 
     els.volumeSlider.addEventListener("input", () => {
@@ -936,7 +932,7 @@
     });
 
     audio.addEventListener("error", () => {
-      showToast("Не удалось загрузить аудиопоток трека");
+      showToast("Failed to load audio stream");
       state.isPlaying = false;
       updateNowPlayingUI();
       stopVisualizerLoop();
@@ -1028,13 +1024,13 @@
   function updateMoscowDateTime() {
     try {
       const now = new Date();
-      const dateStr = new Intl.DateTimeFormat("ru-RU", {
+      const dateStr = new Intl.DateTimeFormat("en-US", {
         timeZone: "Europe/Moscow",
+        month: "short",
         day: "2-digit",
-        month: "2-digit",
         year: "numeric",
       }).format(now);
-      const timeStr = new Intl.DateTimeFormat("ru-RU", {
+      const timeStr = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Europe/Moscow",
         hour: "2-digit",
         minute: "2-digit",
