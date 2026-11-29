@@ -1,0 +1,15 @@
+# School / unrelated local artifacts
+build/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+*.spec
+calculator.py
+calculator_gui.py
+proekt.docx
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

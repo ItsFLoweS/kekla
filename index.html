@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>paaek — bio &amp; sound</title>
+    <meta
+      name="description"
+      content="@paaek — bio &amp; sound · t.me/paaek"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="paaek — bio &amp; sound" />
+    <meta
+      property="og:description"
+      content="@paaek — always online · t.me/paaek"
+    />
+    <meta property="og:image" content="./assets/avatar.jpg" />
+    <meta name="theme-color" content="#070912" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Lightweight Ambient Backdrop (Zero Per-Frame Blur) -->
+    <div class="backdrop" aria-hidden="true">
+      <canvas id="aurora-canvas" class="backdrop__canvas"></canvas>
+      <div class="backdrop__grid"></div>
+      <div class="backdrop__vignette"></div>
+    </div>
+
+    <div class="app-shell">
+      <main class="container" id="top">
+        <!-- Hero Profile Card -->
+        <section class="hero-card glass glass--elevated" data-caustic>
+          <div class="glass__rim"></div>
+          <div class="glass__caustic"></div>
+          <div class="glass__glint"></div>
+
+          <div class="glass__content hero-grid">
+            <div class="hero-avatar-col">
+              <div class="avatar-orb">
+                <div class="avatar-halo"></div>
+                <div class="avatar-ring"></div>
+                <div class="avatar-frame">
+                  <img
+                    id="hero-avatar"
+                    src="./assets/avatar.jpg"
+                    alt="Аватар paaek"
+                    crossorigin="anonymous"
+                  />
+                </div>
+                <span class="avatar-status-dot" title="always online"></span>
+              </div>
+
+              <div class="avatar-caption">
+                <span class="tg-display-name" id="tg-display-name">paaek</span>
+                <span class="tg-handle" id="tg-handle-label">t.me/paaek</span>
+              </div>
+            </div>
+
+            <div class="hero-info-col">
+              <div class="hero-eyebrow-row">
+                <span class="live-chip">
+                  <span class="live-chip__pulse"></span>
+                  <span>always online</span>
+                </span>
+              </div>
+
+              <h1 class="hero-title">paaek<span class="hero-title__dot">.</span></h1>
+
+              <p class="hero-lead">
+                Ночной код и минималистичные интерфейсы.
+              </p>
+
+              <div class="hero-actions">
+                <a
+                  href="https://t.me/paaek"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="glass-btn glass-btn--primary"
+                  data-magnetic
+                >
+                  <span class="glass-btn__shine"></span>
+                  <span class="glass-btn__inner">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <path d="M21.8 4.4L2.9 11.7c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 11.2-7.1c.5-.3 1-.1.6.2L10.2 16l-.4 5c.6 0 .8-.3 1.1-.6l2.6-2.5 5.3 3.9c1 .5 1.7.3 1.9-.9l3.4-15.9c.3-1.4-.5-2-1.3-1.6z"/>
+                    </svg>
+                    <span>Telegram</span>
+                  </span>
+                </a>
+
+                <div class="msk-datetime-pill" title="Текущая дата и время по Москве">
+                  <span class="msk-datetime-pill__dot" aria-hidden="true"></span>
+                  <span id="msk-datetime">--.--.---- · --:--:-- MSK</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GitHub Contributions Card (Above Music Player) -->
+        <section class="contrib-section">
+          <article class="contrib-card glass" data-caustic id="contrib-card">
+            <div class="glass__rim"></div>
+            <div class="glass__caustic"></div>
+            <div class="glass__glint"></div>
+
+            <div class="glass__content contrib-content">
+              <div class="contrib-header">
+                <a
+                  href="https://github.com/ItsFLoweS"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contrib-profile-link"
+                >
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.06.79 2.15v3.18c0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                  </svg>
+                  <span>github.com/ItsFLoweS</span>
+                </a>
+
+                <div class="contrib-meta-right">
+                  <div class="contrib-legend" aria-hidden="true">
+                    <span>Less</span>
+                    <span class="contrib-cell" data-level="0"></span>
+                    <span class="contrib-cell" data-level="1"></span>
+                    <span class="contrib-cell" data-level="2"></span>
+                    <span class="contrib-cell" data-level="3"></span>
+                    <span class="contrib-cell" data-level="4"></span>
+                    <span>More</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contrib-grid-scroll">
+                <div class="contrib-months" id="contrib-months"></div>
+                <div class="contrib-grid" id="contrib-grid" aria-label="График контрибуций GitHub"></div>
+              </div>
+
+              <div class="contrib-footer-row">
+                <span class="contrib-hover-info" id="contrib-hover-info">
+                  Активность за последний год
+                </span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Full-Width Music Player Card -->
+        <section class="player-section">
+          <article class="player-card glass" data-caustic id="player-card">
+            <div class="glass__rim"></div>
+            <div class="glass__caustic"></div>
+            <div class="glass__glint"></div>
+            <div class="player-ambient-art" id="player-ambient-art"></div>
+
+            <div class="glass__content player-content">
+              <div class="player-header">
+                <div class="player-badge-group">
+                  <span class="player-music-badge" id="player-music-badge">
+                    <span>My Musics</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Current Track Stage -->
+              <div class="player-now">
+                <div class="cover-wrap" id="cover-wrap">
+                  <div class="vinyl-peek" aria-hidden="true"></div>
+                  <div class="cover-box">
+                    <img
+                      id="player-cover"
+                      src="./assets/covers/smoke-it-off.jpg"
+                      alt="Обложка трека"
+                      crossorigin="anonymous"
+                    />
+                    <button
+                      type="button"
+                      class="cover-play-overlay"
+                      id="cover-play-btn"
+                      aria-label="Воспроизвести или поставить на паузу"
+                    >
+                      <svg class="progress-ring" viewBox="0 0 48 48" aria-hidden="true">
+                        <circle class="ring-track" cx="24" cy="24" r="21"></circle>
+                        <circle
+                          class="ring-fill"
+                          id="ring-fill"
+                          cx="24"
+                          cy="24"
+                          r="21"
+                        ></circle>
+                      </svg>
+                      <span class="cover-play-glyph" id="cover-play-glyph">▶</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="player-meta">
+                  <div class="player-track-title" id="track-title">
+                    SMOKE IT OFF! (Slowed + Reverb)
+                  </div>
+                  <div class="player-track-artist" id="track-artist">
+                    Lumi Athena &amp; jnhygs
+                  </div>
+                  <div class="player-track-sub">
+                    <span class="time-label" id="time-label">0:00 / 0:30</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Spectrum + Scrubbing -->
+              <div class="player-controls-block">
+                <div class="visualizer-bars" id="visualizer-bars" aria-hidden="true"></div>
+
+                <div class="seek-row">
+                  <input
+                    type="range"
+                    id="seek-slider"
+                    class="seek-slider"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    value="0"
+                    aria-label="Перемотка трека"
+                  />
+                </div>
+
+                <div class="transport-row">
+                  <div class="transport-buttons">
+                    <button type="button" class="ctrl-btn" id="prev-btn" title="Предыдущий трек">
+                      ⏮
+                    </button>
+                    <button
+                      type="button"
+                      class="ctrl-btn ctrl-btn--main"
+                      id="play-pause-btn"
+                      title="Play / Pause"
+                    >
+                      <span id="main-play-glyph">▶</span>
+                    </button>
+                    <button type="button" class="ctrl-btn" id="next-btn" title="Следующий трек">
+                      ⏭
+                    </button>
+                    <button
+                      type="button"
+                      class="ctrl-btn ctrl-btn--small"
+                      id="loop-btn"
+                      title="Повтор трека"
+                    >
+                      ↻
+                    </button>
+                  </div>
+
+                  <label class="volume-wrap" title="Громкость">
+                    <span class="volume-icon" aria-hidden="true">♪</span>
+                    <input
+                      type="range"
+                      id="volume-slider"
+                      class="volume-slider"
+                      min="0"
+                      max="1"
+                      step="0.01"
+                      value="0.78"
+                      aria-label="Громкость"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <!-- 3-Track Playlist -->
+              <div class="tracklist-wrap">
+                <div class="tracklist-head">
+                  <span>Плейлист</span>
+                  <span class="tracklist-count" id="tracklist-count">3 трека</span>
+                </div>
+                <div class="tracklist" id="tracklist"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
