@@ -58,7 +58,7 @@ TRACK_DEFINITIONS = [
         "cover": "./assets/covers/smoke-it-off.jpg",
         "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/57/fb/9957fb42-cc3e-f32b-67ae-002963a99f13/mzaf_14742031256355465287.plus.aac.p.m4a",
         "keywords": ("smoke", "lumi"),
-        "nativeSlowed": True,
+        "nativeSlowed": False,
     },
     {
         "id": "machine",

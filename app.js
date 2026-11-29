@@ -24,17 +24,17 @@
       title: "SMOKE IT OFF! (Slowed + Reverb)",
       artist: "Lumi Athena & jnhygs",
       cover: "./assets/covers/smoke-it-off.jpg",
-      src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/57/fb/9957fb42-cc3e-f32b-67ae-002963a99f13/mzaf_14742031256355465287.plus.aac.p.m4a",
-      isLocal: false,
-      nativeSlowed: true,
+      src: "./audio/smoke-it-off.flac",
+      isLocal: true,
+      nativeSlowed: false,
     },
     {
       id: "machine",
       title: "machine",
       artist: "auratoshi",
       cover: "./assets/covers/machine.jpg",
-      src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/dd/62/acdd623e-c78d-114c-1dd6-0342041f5f27/mzaf_7148939070374650443.plus.aac.p.m4a",
-      isLocal: false,
+      src: "./audio/machine.m4a",
+      isLocal: true,
       nativeSlowed: false,
     },
     {
@@ -42,8 +42,8 @@
       title: "Stressed Out",
       artist: "twenty one pilots",
       cover: "./assets/covers/stressed-out.jpg",
-      src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a9/74/e8/a974e8f2-0693-9371-bb6c-87047a486254/mzaf_1898989387861959316.plus.aac.p.m4a",
-      isLocal: false,
+      src: "./audio/stressed-out.mp3",
+      isLocal: true,
       nativeSlowed: false,
     },
   ];
@@ -917,12 +917,12 @@
 
     audio.addEventListener("timeupdate", () => {
       if (seeking) return;
-      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30;
+      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
       const cur = audio.currentTime || 0;
-      const ratio = Math.max(0, Math.min(1, cur / dur));
+      const ratio = dur > 0 ? Math.max(0, Math.min(1, cur / dur)) : 0;
       els.seekSlider.value = (ratio * 100).toFixed(1);
       els.ringFill.style.strokeDashoffset = (131.95 * (1 - ratio)).toFixed(2);
-      els.timeLabel.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+      els.timeLabel.textContent = `${formatTime(cur)} / ${dur > 0 ? formatTime(dur) : "--:--"}`;
     });
 
     audio.addEventListener("ended", () => {
